@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+*.log
+# local scratch and build output
+out*/
+baseline-v0/
+upstream/
+tools/
+wrapped/
+heA/
+dbg.txt
+card-v1-backup.js
+strip-branding.mjs
+wrapped.mjs.pre-pct
+claude-wrapped-*/

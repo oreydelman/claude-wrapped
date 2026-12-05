@@ -1,0 +1,684 @@
+{
+  "_comment": "Slide library. Claude chooses from this menu in story.json (6-18 slides, cover first and summary last). `needs`: every path must be present in the data (syntax: a.b non-empty, a.b#N array length >= N, a.b>0 number > 0). `needsAny`: at least one must be present. `order`: canonical position, used by the fallback. `headlineSlot`: slide has a self-contained headline that a story `headline` may replace. `boost`: how the deterministic fallback decides to include the slide (z-score of a profile metric; dir high/low/abs). `subs`: tailored one-liners for the fallback, first matching `when` wins; `when` = metric z-score test. Slides discovered in assets/slides-extra/*.js that are not listed here are still allowed (they use defaults).",
+  "version": 1,
+  "slides": [
+    {
+      "id": "cover",
+      "title": "Cover",
+      "order": 0,
+      "mandatory": true,
+      "needs": [],
+      "subOk": false,
+      "hint": "Always first."
+    },
+    {
+      "id": "intro",
+      "title": "Intro: a big year",
+      "order": 1,
+      "needs": [],
+      "base": 0.45,
+      "hint": "Warm-up slide. Its headline carries the coverage wording (full year vs history window), so only a sub line can be added."
+    },
+    {
+      "id": "first",
+      "title": "Your first prompt (typed out)",
+      "order": 2,
+      "needs": [
+        "firstPrompt"
+      ],
+      "base": 0.55,
+      "hint": "Shows the actual first prompt on screen (private text). Great emotional opener; skip if the user plans to post the page."
+    },
+    {
+      "id": "days",
+      "title": "Days active + calendars + streak",
+      "order": 3,
+      "needs": [
+        "totals.activeDays>0"
+      ],
+      "base": 0.7,
+      "boost": [
+        {
+          "metric": "streak_share",
+          "dir": "high",
+          "weight": 0.5
+        },
+        {
+          "metric": "consistency",
+          "dir": "high",
+          "weight": 0.4
+        },
+        {
+          "metric": "longest_gap_days",
+          "dir": "high",
+          "weight": 0.4
+        }
+      ],
+      "subs": [
+        {
+          "when": {
+            "metric": "streak_share",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You do not break the chain: your best streak was {streak} in a row.",
+          "he": "לא שוברים את השרשרת: הרצף הטוב ביותר היה {streak} ברציפות."
+        },
+        {
+          "when": {
+            "metric": "longest_gap_days",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You disappeared for {longest_gap_days} once, and came back anyway.",
+          "he": "הייתה פעם הפסקה של {longest_gap_days}, ובכל זאת חזרו."
+        },
+        {
+          "when": {
+            "metric": "consistency",
+            "dir": "low",
+            "z": 0.5
+          },
+          "text": "You work in waves: busy stretches, then quiet ones.",
+          "he": "עובדים בגלים: תקופות עמוסות ואז תקופות שקטות."
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "Guess-the-hours quiz",
+      "order": 4,
+      "needs": [
+        "totals.activeHours>0"
+      ],
+      "pairsWith": "hours",
+      "interactive": true,
+      "subOk": false,
+      "base": 0.5,
+      "hint": "Interactive guess-the-number before the hours reveal. Always right before hours."
+    },
+    {
+      "id": "hours",
+      "title": "Hours with Claude",
+      "order": 5,
+      "needs": [
+        "totals.activeHours>0"
+      ],
+      "base": 1.5,
+      "subs": [
+        {
+          "when": {
+            "metric": "parallelism",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "And because you run sessions side by side, Claude worked {parallelism} your own time.",
+          "he": "ובגלל שסשנים רצים במקביל, Claude עבד {parallelism} מהזמן האישי."
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "title": "Prompts and words (novels shelf)",
+      "order": 6,
+      "needs": [
+        "totals.prompts>0"
+      ],
+      "base": 0.55,
+      "boost": [
+        {
+          "metric": "prompt_length",
+          "dir": "abs",
+          "weight": 0.4
+        },
+        {
+          "metric": "reply_ratio",
+          "dir": "high",
+          "weight": 0.3
+        }
+      ],
+      "subs": [
+        {
+          "when": {
+            "metric": "prompt_length",
+            "dir": "low",
+            "z": 1
+          },
+          "text": "You keep it short: {prompt_length} per prompt, and Claude fills in the rest.",
+          "he": "קצר ולעניין: {prompt_length} לפרומפט, ו-Claude משלים את השאר."
+        },
+        {
+          "when": {
+            "metric": "prompt_length",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You write real briefs: {prompt_length} per prompt on average.",
+          "he": "כותבים בריפים אמיתיים: {prompt_length} לפרומפט בממוצע."
+        },
+        {
+          "when": {
+            "metric": "reply_ratio",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "For every word you typed, Claude wrote {reply_ratio} as many.",
+          "he": "Claude כתב {reply_ratio} יותר מילים ממה שהוקלד."
+        }
+      ]
+    },
+    {
+      "id": "model-tease",
+      "title": "Top model tease",
+      "order": 7,
+      "needs": [
+        "models#1"
+      ],
+      "pairsWith": "model",
+      "subOk": false,
+      "base": 0.3,
+      "hint": "Dramatic lead-in to the top model reveal. Include only together with model."
+    },
+    {
+      "id": "model",
+      "title": "Top model reveal",
+      "order": 8,
+      "needs": [
+        "models#1"
+      ],
+      "base": 0.65,
+      "boost": [
+        {
+          "metric": "model_variety",
+          "dir": "abs",
+          "weight": 0.3
+        },
+        {
+          "metric": "frontier_share",
+          "dir": "abs",
+          "weight": 0.3
+        }
+      ],
+      "subs": [
+        {
+          "when": {
+            "metric": "frontier_share",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You live at the frontier: {frontier_share} of your messages ran on top-tier models.",
+          "he": "חיים בקצה: {frontier_share} מההודעות רצו על מודלים מהשורה הראשונה."
+        },
+        {
+          "when": {
+            "metric": "model_loyalty",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You know what you like and you stick with it.",
+          "he": "יודעים מה אוהבים, ונשארים עם זה."
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Top projects",
+      "order": 9,
+      "needs": [
+        "projects#2"
+      ],
+      "headlineSlot": true,
+      "base": 0.5,
+      "boost": [
+        {
+          "metric": "project_spread",
+          "dir": "abs",
+          "weight": 0.4
+        },
+        {
+          "metric": "project_focus",
+          "dir": "abs",
+          "weight": 0.4
+        }
+      ],
+      "subs": [
+        {
+          "when": {
+            "metric": "project_focus",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "One project took {project_focus} of your prompts. That is commitment.",
+          "he": "פרויקט אחד לקח {project_focus} מהפרומפטים. זו מחויבות."
+        },
+        {
+          "when": {
+            "metric": "project_spread",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You touched {project_spread} this year. Nothing stays untouched for long.",
+          "he": "נגיעה ב-{project_spread} השנה. שום דבר לא נשאר בלי מגע לאורך זמן."
+        }
+      ]
+    },
+    {
+      "id": "chat",
+      "title": "The Claude app (chats)",
+      "order": 10,
+      "needs": [
+        "chat.conversations>0"
+      ],
+      "base": 0.55,
+      "hint": "Only exists when a claude.ai export was provided."
+    },
+    {
+      "id": "skills",
+      "title": "Most-played skills and commands",
+      "order": 11,
+      "needsAny": [
+        "skills#1",
+        "slash#1"
+      ],
+      "headlineSlot": true,
+      "base": 0.4,
+      "boost": [
+        {
+          "metric": "skill_use",
+          "dir": "high",
+          "weight": 0.6
+        },
+        {
+          "metric": "mcp_breadth",
+          "dir": "high",
+          "weight": 0.3
+        }
+      ],
+      "subs": [
+        {
+          "when": {
+            "metric": "skill_use",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "Skills and slash commands are part of how you work, not an afterthought.",
+          "he": "סקילים ופקודות סלאש הם חלק מהדרך שבה עובדים, לא תוספת של הרגע האחרון."
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Claude's toolbox",
+      "order": 12,
+      "needs": [
+        "tools#1"
+      ],
+      "base": 0.5,
+      "boost": [
+        {
+          "metric": "tool_variety",
+          "dir": "abs",
+          "weight": 0.4
+        },
+        {
+          "metric": "bash_share",
+          "dir": "abs",
+          "weight": 0.4
+        },
+        {
+          "metric": "mcp_reliance",
+          "dir": "high",
+          "weight": 0.4
+        }
+      ],
+      "subs": [
+        {
+          "when": {
+            "metric": "mcp_reliance",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "{mcp_reliance} of Claude's tool calls for you went through connectors.",
+          "he": "{mcp_reliance} מהקריאות של Claude לכלים עברו דרך קונקטורים."
+        },
+        {
+          "when": {
+            "metric": "bash_share",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You live in the terminal: {bash_share} of tool calls were shell commands.",
+          "he": "חיים בטרמינל: {bash_share} מהקריאות לכלים היו פקודות shell."
+        },
+        {
+          "when": {
+            "metric": "build_ratio",
+            "dir": "low",
+            "z": 1
+          },
+          "text": "Claude read and searched far more than it wrote for you. You look before you leap.",
+          "he": "Claude קרא וחיפש הרבה יותר ממה שכתב. מסתכלים לפני שקופצים."
+        }
+      ]
+    },
+    {
+      "id": "usecases",
+      "title": "What you used Claude for (genres)",
+      "order": 13,
+      "needs": [
+        "useCases#1"
+      ],
+      "base": 0.55,
+      "boost": [
+        {
+          "metric": "usecase_spread",
+          "dir": "abs",
+          "weight": 0.4
+        }
+      ],
+      "subs": [
+        {
+          "when": {
+            "metric": "usecase_focus",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You are a specialist: one kind of work dominates your year.",
+          "he": "מומחיות: סוג עבודה אחד שולט בשנה."
+        },
+        {
+          "when": {
+            "metric": "usecase_spread",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You use Claude for everything: no single kind of work owns your year.",
+          "he": "Claude משמש לכל דבר: אף סוג עבודה לא שולט בשנה."
+        }
+      ]
+    },
+    {
+      "id": "langs",
+      "title": "Languages",
+      "order": 14,
+      "needs": [
+        "langs#1"
+      ],
+      "base": 0.4,
+      "boost": [
+        {
+          "metric": "polyglot",
+          "dir": "abs",
+          "weight": 0.5
+        },
+        {
+          "metric": "lang_focus",
+          "dir": "abs",
+          "weight": 0.4
+        }
+      ],
+      "subs": [
+        {
+          "when": {
+            "metric": "lang_focus",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "{lang_focus} of your code work was in {top_language}. You pick a lane.",
+          "he": "{lang_focus} מעבודת הקוד נעשו ב-{top_language}. בוחרים נתיב."
+        },
+        {
+          "when": {
+            "metric": "polyglot",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You switch languages like other people switch tabs.",
+          "he": "מחליפים שפות כמו שאחרים מחליפים טאבים."
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "title": "The Claude clock (peak hour)",
+      "order": 15,
+      "needs": [
+        "clock.hours"
+      ],
+      "base": 0.6,
+      "boost": [
+        {
+          "metric": "night_share",
+          "dir": "abs",
+          "weight": 0.6
+        },
+        {
+          "metric": "early_share",
+          "dir": "abs",
+          "weight": 0.5
+        },
+        {
+          "metric": "hour_focus",
+          "dir": "abs",
+          "weight": 0.3
+        },
+        {
+          "metric": "weekend_share",
+          "dir": "abs",
+          "weight": 0.3
+        }
+      ],
+      "subs": [
+        {
+          "when": {
+            "metric": "night_share",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "After dark is your prime time: {night_share} of your prompts landed between 9 PM and 4 AM.",
+          "he": "אחרי החשכה זה זמן השיא: {night_share} מהפרומפטים נשלחו בין 21:00 ל-4:00."
+        },
+        {
+          "when": {
+            "metric": "early_share",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You are up before the day starts: {early_share} of your prompts were sent before 10 AM.",
+          "he": "קמים לפני שהיום מתחיל: {early_share} מהפרומפטים נשלחו לפני 10:00."
+        },
+        {
+          "when": {
+            "metric": "weekend_share",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "Weekends are not days off for you: {weekend_share} of your prompts landed on one.",
+          "he": "סופי שבוע הם לא ימי מנוחה: {fri_sat_share} מהפרומפטים נשלחו בשישי או בשבת."
+        },
+        {
+          "when": {
+            "metric": "hour_focus",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You keep a schedule: {hour_focus} of your prompts fall inside the same four hours.",
+          "he": "יש סדר יום: {hour_focus} מהפרומפטים נופלים באותן ארבע שעות."
+        }
+      ]
+    },
+    {
+      "id": "bigday",
+      "title": "Your biggest day",
+      "order": 16,
+      "needs": [
+        "biggestDay"
+      ],
+      "base": 0.5,
+      "boost": [
+        {
+          "metric": "burstiness",
+          "dir": "high",
+          "weight": 0.5
+        },
+        {
+          "metric": "deep_dive",
+          "dir": "high",
+          "weight": 0.4
+        }
+      ],
+      "subs": [
+        {
+          "when": {
+            "metric": "burstiness",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "Your busiest tenth of days made up {burstiness} of everything you typed.",
+          "he": "עשירית הימים העמוסות ביותר היוותה {burstiness} מכל מה שהוקלד."
+        },
+        {
+          "when": {
+            "metric": "deep_dive",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "Your longest session ran {deep_dive}. You do not do half measures.",
+          "he": "הסשן הארוך ביותר נמשך {deep_dive}. אין חצי עבודות."
+        }
+      ]
+    },
+    {
+      "id": "receipts",
+      "title": "The receipts (please, thanks, Esc)",
+      "order": 17,
+      "needs": [
+        "receipts"
+      ],
+      "headlineSlot": true,
+      "base": 0.55,
+      "boost": [
+        {
+          "metric": "politeness",
+          "dir": "abs",
+          "weight": 0.5
+        },
+        {
+          "metric": "pushback_rate",
+          "dir": "abs",
+          "weight": 0.5
+        },
+        {
+          "metric": "swear_rate",
+          "dir": "high",
+          "weight": 0.4
+        },
+        {
+          "metric": "interrupt_rate",
+          "dir": "abs",
+          "weight": 0.4
+        }
+      ],
+      "subs": [
+        {
+          "when": {
+            "metric": "politeness",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You said please or thank you in {politeness} of your prompts.",
+          "he": "בקשה או תודה הופיעו ב-{politeness} מהפרומפטים."
+        },
+        {
+          "when": {
+            "metric": "interrupt_rate",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You interrupted Claude mid-answer in {interrupt_rate} of your prompts. Short fuse, high standards.",
+          "he": "Claude נקטע באמצע תשובה ב-{interrupt_rate} מהפרומפטים. פתיל קצר, סטנדרטים גבוהים."
+        },
+        {
+          "when": {
+            "metric": "pushback_rate",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "You push back: {pushback_rate} of your prompts told Claude it got something wrong.",
+          "he": "לא מהססים להתנגד: {pushback_rate} מהפרומפטים אמרו ל-Claude שהוא טעה."
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "title": "API-price value of the year",
+      "order": 18,
+      "needs": [
+        "value.usd>0"
+      ],
+      "base": 0.4,
+      "boost": [
+        {
+          "metric": "intensity",
+          "dir": "high",
+          "weight": 0.6
+        }
+      ],
+      "subs": [
+        {
+          "when": {
+            "metric": "intensity",
+            "dir": "high",
+            "z": 1
+          },
+          "text": "That is about {intensity} of Claude work on every day you showed up.",
+          "he": "זה בערך {intensity} של עבודת Claude, בימים שבהם הייתה פעילות."
+        }
+      ]
+    },
+    {
+      "id": "toppct",
+      "title": "Top-percent estimate",
+      "order": 19,
+      "needs": [
+        "value.topPct"
+      ],
+      "base": 0.35,
+      "boost": [
+        {
+          "metric": "intensity",
+          "dir": "high",
+          "weight": 0.6
+        }
+      ],
+      "hint": "Only worth showing when the user is actually well above typical; the number is an estimate."
+    },
+    {
+      "id": "persona-tease",
+      "title": "Personality tease",
+      "order": 20,
+      "needs": [],
+      "headlineSlot": true,
+      "subOk": false,
+      "hint": "Lead-in to the persona reveal. A personal headline works well here."
+    },
+    {
+      "id": "persona",
+      "title": "Your Claude personality",
+      "order": 21,
+      "mandatory": true,
+      "needs": [],
+      "subOk": false,
+      "hint": "Rendered from the chosen persona. Always present, always right before summary (extras slides may sit between)."
+    },
+    {
+      "id": "summary",
+      "title": "Share card",
+      "order": 99,
+      "mandatory": true,
+      "needs": [],
+      "subOk": false,
+      "hint": "Always last."
+    }
+  ]
+}

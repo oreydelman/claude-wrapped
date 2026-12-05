@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "asOf": "2026-12-05",
+  "unit": "USD per million tokens, [input, output, cache read]",
+  "source": "Anthropic list prices as hardcoded in the upstream claude-wrapped script. Not verifiable offline; update this file when prices change.",
+  "cacheWriteMultiplier": 1.25,
+  "fallback": [3, 15, 0.3],
+  "aliases": { "mythos": "fable" },
+  "families": {
+    "fable":  [ { "minVersion": 5.2, "price": [8, 40, 0.2] }, { "minVersion": 5.1, "price": [10, 50, 0.25] }, { "minVersion": 0, "price": [10, 50, 1] } ],
+    "opus":   [ { "minVersion": 5.5, "price": [4, 20, 0.2] }, { "minVersion": 4.5, "price": [5, 25, 0.5] }, { "minVersion": 0, "price": [15, 75, 1.5] } ],
+    "sonnet": [ { "minVersion": 5.5, "price": [2, 10, 0.1] }, { "minVersion": 5, "price": [2, 10, 0.2] }, { "minVersion": 0, "price": [3, 15, 0.3] } ],
+    "haiku":  [ { "minVersion": 5.5, "price": [0.1, 0.5, 0.01] }, { "minVersion": 4.5, "price": [1, 5, 0.1] }, { "minVersion": 3.5, "price": [0.8, 4, 0.08] }, { "minVersion": 0, "price": [0.25, 1.25, 0.03] } ]
+  }
+}
