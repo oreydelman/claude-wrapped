@@ -1,0 +1,28 @@
+{
+  "name": "claude-wrapped-video",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "music": "node scripts/music.mjs",
+    "stills": "node scripts/stills.mjs",
+    "render": "node scripts/music.mjs && remotion render ClaudeWrapped out/claude-wrapped.mp4 --codec=h264 --audio-codec=aac"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/transitions": "4.0.548",
+    "culori": "4.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/culori": "4.0.1",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "node-web-audio-api": "2.3.0",
+    "typescript": "7.0.2"
+  }
+}

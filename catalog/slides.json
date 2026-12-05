@@ -657,10 +657,11 @@
       "id": "persona-tease",
       "title": "Personality tease",
       "order": 20,
+      "mandatory": true,
       "needs": [],
       "headlineSlot": true,
       "subOk": false,
-      "hint": "Lead-in to the persona reveal. A personal headline works well here."
+      "hint": "Lead-in to the persona reveal: all 34 personalities appear and a lottery lands on the chosen one. Always shown, right before persona. A personal headline works well here."
     },
     {
       "id": "persona",

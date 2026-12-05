@@ -14,10 +14,15 @@ function cardInitialTheme() {
 }
 
 // What to draw: Claude's choice (validated at build time) with safe fallbacks; ?clayout= / ?cblocks= override for previews.
-function cardSpec() {
+// `pick` is the format the person chose on the share screen; the blocks are re-fitted to that layout's range.
+function cardLayoutDefault() {
+  const l = new URLSearchParams(location.search).get('clayout') || D.story?.card?.layout;
+  return CARD_LAYOUTS[l] ? l : 'grid';
+}
+function cardSpec(pick) {
   const q = new URLSearchParams(location.search), cs = D.story?.card || {};
   const avail = cardAvailable(D, LANG);
-  let layout = q.get('clayout') || cs.layout; if (!CARD_LAYOUTS[layout]) layout = 'grid';
+  let layout = CARD_LAYOUTS[pick] ? pick : cardLayoutDefault();
   const wanted = (q.get('cblocks') ? q.get('cblocks').split(',') : cs.blocks) || [];
   let ids = [...new Set(wanted)].filter(id => avail.includes(id));
   const lim = CARD_LAYOUTS[layout];
@@ -29,7 +34,7 @@ function cardSpec() {
 }
 
 async function draw(over) {
-  const spec = Object.assign(cardSpec(), over || {});
+  const spec = Object.assign(cardSpec(over && over.layout), over || {});
   const th0 = THEMES[over && over.themeIndex != null ? over.themeIndex : theme];
   const th = Waves.on ? Object.assign({}, th0, { bg: WAVE_BASE, fg: '#F6F1FF', wave: th0.name }) : th0;
   const c = document.createElement('canvas'); c.width = CARD_W; c.height = CARD_H; const x = c.getContext('2d');

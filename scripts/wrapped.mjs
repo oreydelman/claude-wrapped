@@ -482,6 +482,20 @@ const storyRuntime = fs.existsSync(storyRuntimeFile) ? fs.readFileSync(storyRunt
     }
   }
 }
+// The personality wall: every catalog personality with a small glyph (assets/symbols/thumbs, white on transparent),
+// so the page can run a "which one are you?" lottery before the reveal. Skipped when the person's key is not in the catalog.
+try {
+  const key = data.story?.persona?.key || data.personality?.key;
+  const all = JSON.parse(fs.readFileSync(path.join(SKILL, 'catalog', 'archetypes.json'), 'utf8')).archetypes;
+  const thumbs = path.join(SKILL, 'assets', 'symbols', 'thumbs');
+  if (key && all.some(a => a.key === key)) {
+    data.wall = all.map(a => {
+      const f = path.join(thumbs, a.key + '.png');
+      return { k: a.key, n: (LANG !== 'en' && a[LANG]?.name) || a.name, c: a.colors,
+        g: fs.existsSync(f) ? 'data:image/png;base64,' + fs.readFileSync(f).toString('base64') : null };
+    });
+  }
+} catch (e) { log(`Personality wall skipped (${e.message}).`); }
 const cardBlocksSrc = fs.readFileSync(path.join(HERE, 'cardblocks.mjs'), 'utf8').replace(/^export /gm, '');
 const cardDrawSrc = fs.readFileSync(path.join(SKILL, 'assets', 'card-draw.js'), 'utf8');
 const html = tpl

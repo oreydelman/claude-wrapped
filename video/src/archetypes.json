@@ -1,0 +1,1520 @@
+{
+  "_comment": "Personality catalog. `signals` drive the deterministic fallback scorer (z-scores against typical-user baselines in scripts/profile.mjs). Claude may pick ANY key from this list when writing story.json. Placeholders like {night_share} are resolved from profile.json `placeholders`. All user-facing strings live here so they can be translated later.",
+  "version": 1,
+  "archetypes": [
+    {
+      "key": "architect",
+      "name": "The Architect",
+      "colors": [
+        "#FF6B35",
+        "#FFD23F"
+      ],
+      "tagline": "You came to build, and you built a lot.",
+      "desc": "Most of your Claude time went into making things: {build_ratio} of your tool use was writing and editing, and Claude touched {file_reach}. You think in blueprints and let Claude lay the bricks.",
+      "signals": [
+        {
+          "metric": "build_ratio",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "file_reach",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "session_length",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "build_ratio",
+          "text": "{build_ratio} of your tool use was writing and editing, not reading"
+        },
+        {
+          "metric": "file_reach",
+          "text": "Claude touched {file_reach}"
+        }
+      ],
+      "he": {
+        "name": "האדריכל",
+        "tagline": "כאן בונים, והרבה.",
+        "desc": "רוב הזמן עם Claude הלך על יצירה: {build_ratio} מהשימוש בכלים היה כתיבה ועריכה, ו-Claude נגע ב-{file_reach}. חשיבה בשרטוטים, ו-Claude מניח את הלבנים.",
+        "evidence": [
+          "{build_ratio} מהשימוש בכלים היה כתיבה ועריכה, לא קריאה",
+          "Claude נגע ב-{file_reach}"
+        ]
+      }
+    },
+    {
+      "key": "owl",
+      "name": "The Night Owl",
+      "colors": [
+        "#5B2EFF",
+        "#00E5FF"
+      ],
+      "tagline": "Your best ideas show up after dark.",
+      "desc": "{night_share} of your prompts landed between 9 PM and 4 AM. While everyone else slept, you and Claude were shipping.",
+      "signals": [
+        {
+          "metric": "night_share",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "late_night_share",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "early_share",
+          "dir": "low",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "night_share",
+          "text": "{night_share} of your prompts came between 9 PM and 4 AM"
+        },
+        {
+          "metric": "late_night_share",
+          "text": "{late_night_share} came after midnight"
+        }
+      ],
+      "he": {
+        "name": "ינשוף הלילה",
+        "tagline": "הרעיונות הכי טובים מגיעים אחרי החשכה.",
+        "desc": "{night_share} מהפרומפטים נשלחו בין 21:00 ל-4:00. בזמן שכולם ישנו, השותפות עם Claude שחררה קוד.",
+        "evidence": [
+          "{night_share} מהפרומפטים הגיעו בין 21:00 ל-4:00",
+          "{late_night_share} אחרי חצות"
+        ]
+      }
+    },
+    {
+      "key": "lark",
+      "name": "The Early Bird",
+      "colors": [
+        "#FFB703",
+        "#FF5D8F"
+      ],
+      "tagline": "Coffee, then Claude.",
+      "desc": "{early_share} of your prompts were sent before 10 AM. You get your best work done before most people open their laptops.",
+      "signals": [
+        {
+          "metric": "early_share",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "night_share",
+          "dir": "low",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "early_share",
+          "text": "{early_share} of your prompts were sent before 10 AM"
+        }
+      ],
+      "he": {
+        "name": "הציפור המוקדמת",
+        "tagline": "קפה, ואז Claude.",
+        "desc": "{early_share} מהפרומפטים נשלחו לפני 10:00. העבודה הכי טובה נעשית לפני שרוב האנשים פותחים מחשב.",
+        "evidence": [
+          "{early_share} מהפרומפטים נשלחו לפני 10:00"
+        ]
+      }
+    },
+    {
+      "key": "delegator",
+      "name": "The Delegator",
+      "colors": [
+        "#00C2A8",
+        "#B4FF39"
+      ],
+      "tagline": "Why do it alone when you can run a team?",
+      "desc": "You spun up subagents at a rate of {delegation} and ran sessions side by side ({parallelism}). You run Claude like a team, not a chat.",
+      "signals": [
+        {
+          "metric": "delegation",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "parallelism",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "delegation",
+          "text": "You averaged {delegation}"
+        },
+        {
+          "metric": "parallelism",
+          "text": "Parallel sessions made Claude work {parallelism} your own time"
+        }
+      ],
+      "he": {
+        "name": "המאציל",
+        "tagline": "למה לעבוד לבד כשאפשר לנהל צוות?",
+        "desc": "ממוצע של {delegation}, וסשנים שרצו במקביל ({parallelism}). Claude מנוהל כמו צוות, לא כמו צ׳אט.",
+        "evidence": [
+          "ממוצע של {delegation}",
+          "סשנים במקביל: Claude עבד {parallelism} מהזמן האישי"
+        ]
+      }
+    },
+    {
+      "key": "shipper",
+      "name": "The Shipper",
+      "colors": [
+        "#FF3D71",
+        "#FFC93C"
+      ],
+      "tagline": "If it is not committed, it did not happen.",
+      "desc": "You made {commits} commits and kept a pace of {commit_rate}. You treat Claude as a teammate who has to get things out the door.",
+      "signals": [
+        {
+          "metric": "commit_rate",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "push_ratio",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "ship_speed",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "commit_rate",
+          "text": "You averaged {commit_rate} on the days you showed up"
+        },
+        {
+          "metric": "push_ratio",
+          "text": "You pushed {push_ratio} of what you committed"
+        }
+      ],
+      "he": {
+        "name": "המשגר",
+        "tagline": "אם זה לא בקומיט, זה לא קרה.",
+        "desc": "בוצעו {commits} קומיטים בקצב של {commit_rate}. Claude הוא חבר צוות שחייב להוציא דברים לדרך.",
+        "evidence": [
+          "ממוצע של {commit_rate} בימים שבהם הייתה פעילות",
+          "נדחפו {push_ratio} מהקומיטים"
+        ]
+      }
+    },
+    {
+      "key": "toolsmith",
+      "name": "The Toolsmith",
+      "colors": [
+        "#7B2FF7",
+        "#F72585"
+      ],
+      "tagline": "You built the tools that build the things.",
+      "desc": "Skills, slash commands, and connectors run your workflow: {mcp_reliance} of your tool calls went through connectors. You turned Claude into your own custom machine.",
+      "signals": [
+        {
+          "metric": "skill_use",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "mcp_reliance",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "mcp_breadth",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "mcp_reliance",
+          "text": "{mcp_reliance} of your tool calls went through MCP connectors"
+        },
+        {
+          "metric": "mcp_breadth",
+          "text": "You used connectors from {mcp_breadth}"
+        }
+      ],
+      "he": {
+        "name": "הנפח",
+        "tagline": "הכלים שבונים את הדברים נבנו כאן.",
+        "desc": "סקילים, פקודות סלאש וקונקטורים מניעים את זרימת העבודה: {mcp_reliance} מהקריאות לכלים עברו דרך קונקטורים. Claude הפך למכונה אישית.",
+        "evidence": [
+          "{mcp_reliance} מהקריאות לכלים עברו דרך קונקטורי MCP",
+          "שימוש בקונקטורים מ-{mcp_breadth}"
+        ]
+      }
+    },
+    {
+      "key": "marathoner",
+      "name": "The Marathoner",
+      "colors": [
+        "#0EAD69",
+        "#3BCEAC"
+      ],
+      "tagline": "You do not start a session. You move in.",
+      "desc": "Your median session ran {session_length}, and your longest ran {deep_dive}. Once you pick up a problem, you stay with it until it is done.",
+      "signals": [
+        {
+          "metric": "session_length",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "deep_dive",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "session_depth",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "session_length",
+          "text": "Your median session lasted {session_length}"
+        },
+        {
+          "metric": "deep_dive",
+          "text": "Your longest session ran {deep_dive}"
+        }
+      ],
+      "he": {
+        "name": "המרתוניסט",
+        "tagline": "לא פותחים סשן. עוברים אליו לגור.",
+        "desc": "משך הסשן החציוני: {session_length}, והארוך ביותר: {deep_dive}. כשתופסים בעיה, נשארים איתה עד הסוף.",
+        "evidence": [
+          "משך סשן חציוני: {session_length}",
+          "הסשן הארוך ביותר: {deep_dive}"
+        ]
+      }
+    },
+    {
+      "key": "speedrunner",
+      "name": "The Speedrunner",
+      "colors": [
+        "#FF006E",
+        "#3A86FF"
+      ],
+      "tagline": "In, done, next.",
+      "desc": "Lots of short, sharp sessions: {session_hops}, about {session_length} each. You know exactly what you want, you ask for it, and you move on.",
+      "signals": [
+        {
+          "metric": "session_length",
+          "dir": "low",
+          "weight": 1.5
+        },
+        {
+          "metric": "session_hops",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "prompt_length",
+          "dir": "low",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "session_hops",
+          "text": "You averaged {session_hops}"
+        },
+        {
+          "metric": "session_length",
+          "text": "A typical session lasted only {session_length}"
+        }
+      ],
+      "he": {
+        "name": "הספידראנר",
+        "tagline": "להיכנס, לסיים, הלאה.",
+        "desc": "המון סשנים קצרים וחדים: {session_hops}, כ-{session_length} כל אחד. יודעים בדיוק מה רוצים, מבקשים, וממשיכים.",
+        "evidence": [
+          "ממוצע של {session_hops}",
+          "סשן טיפוסי נמשך רק {session_length}"
+        ]
+      }
+    },
+    {
+      "key": "wordsmith",
+      "name": "The Wordsmith",
+      "colors": [
+        "#E63946",
+        "#F1FAEE"
+      ],
+      "tagline": "Your keyboard has a voice.",
+      "desc": "{uc_writing} of your work was writing and content. Claude was your writing partner as much as your coding partner.",
+      "signals": [
+        {
+          "metric": "uc_writing",
+          "dir": "high",
+          "weight": 3
+        },
+        {
+          "metric": "build_ratio",
+          "dir": "low",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "uc_writing",
+          "text": "{uc_writing} of your prompts were writing and content"
+        }
+      ],
+      "he": {
+        "name": "הסופר",
+        "tagline": "למקלדת יש קול.",
+        "desc": "{uc_writing} מהעבודה היו כתיבה ותוכן. Claude היה שותף לכתיבה לא פחות משהיה שותף לקוד.",
+        "evidence": [
+          "{uc_writing} מהפרומפטים עסקו בכתיבה ובתוכן"
+        ]
+      }
+    },
+    {
+      "key": "detective",
+      "name": "The Detective",
+      "colors": [
+        "#2EC4B6",
+        "#CBF3F0"
+      ],
+      "tagline": "No bug survives you.",
+      "desc": "{uc_bugs} of your work was hunting down what was broken and why. Error messages do not scare you. They tell you where to look.",
+      "signals": [
+        {
+          "metric": "uc_bugs",
+          "dir": "high",
+          "weight": 3
+        },
+        {
+          "metric": "web_research",
+          "dir": "high",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "uc_bugs",
+          "text": "{uc_bugs} of your prompts were about fixing something"
+        }
+      ],
+      "he": {
+        "name": "הבלש",
+        "tagline": "אף באג לא שורד.",
+        "desc": "{uc_bugs} מהעבודה היו מרדף אחרי מה שהתקלקל ולמה. הודעות שגיאה לא מפחידות, הן מצביעות לאן להסתכל.",
+        "evidence": [
+          "{uc_bugs} מהפרומפטים עסקו בתיקון משהו"
+        ]
+      }
+    },
+    {
+      "key": "explorer",
+      "name": "The Explorer",
+      "colors": [
+        "#FB8500",
+        "#8ECAE6"
+      ],
+      "tagline": "A new project every time you blink.",
+      "desc": "You bounced across {project_spread} and kept your top project to {project_focus} of your prompts. Curiosity is your operating system.",
+      "signals": [
+        {
+          "metric": "project_spread",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "project_focus",
+          "dir": "low",
+          "weight": 1
+        },
+        {
+          "metric": "uc_research",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "project_spread",
+          "text": "You touched {project_spread}"
+        },
+        {
+          "metric": "project_focus",
+          "text": "Your top project took only {project_focus} of your prompts"
+        }
+      ],
+      "he": {
+        "name": "החוקר",
+        "tagline": "פרויקט חדש בכל מצמוץ.",
+        "desc": "קפיצות בין {project_spread}, והפרויקט המוביל קיבל רק {project_focus} מהפרומפטים. סקרנות היא מערכת ההפעלה.",
+        "evidence": [
+          "נגיעה ב-{project_spread}",
+          "הפרויקט המוביל קיבל רק {project_focus} מהפרומפטים"
+        ]
+      }
+    },
+    {
+      "key": "diplomat",
+      "name": "The Diplomat",
+      "colors": [
+        "#FF8FAB",
+        "#FFE5EC"
+      ],
+      "tagline": "Manners, even with machines.",
+      "desc": "You said please or thank you in {politeness} of your prompts. When the AI takes over, you are on the safe list.",
+      "signals": [
+        {
+          "metric": "politeness",
+          "dir": "high",
+          "weight": 2.5
+        },
+        {
+          "metric": "apology_rate",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "swear_rate",
+          "dir": "low",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "politeness",
+          "text": "You said please or thank you far more than most people"
+        }
+      ],
+      "he": {
+        "name": "הדיפלומט",
+        "tagline": "נימוס, גם מול מכונות.",
+        "desc": "בקשה או תודה הופיעו ב-{politeness} מהפרומפטים. כשהבינה המלאכותית תשתלט, יש מקום ברשימה הבטוחה.",
+        "evidence": [
+          "בבקשה ותודה הופיעו הרבה יותר מאצל רוב האנשים"
+        ]
+      }
+    },
+    {
+      "key": "pair_programmer",
+      "name": "The Pair Programmer",
+      "colors": [
+        "#3A86FF",
+        "#8338EC"
+      ],
+      "tagline": "Two minds, one keyboard.",
+      "desc": "Short messages, constant back-and-forth: about {prompt_length} per prompt and {session_depth}. You work with Claude the way you would with a colleague at the next desk.",
+      "signals": [
+        {
+          "metric": "session_depth",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "prompt_length",
+          "dir": "low",
+          "weight": 1.5
+        },
+        {
+          "metric": "interrupt_rate",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "session_depth",
+          "text": "You averaged {session_depth}"
+        },
+        {
+          "metric": "prompt_length",
+          "text": "Your prompts averaged {prompt_length}"
+        }
+      ],
+      "he": {
+        "name": "צמד התכנות",
+        "tagline": "שני מוחות, מקלדת אחת.",
+        "desc": "הודעות קצרות ושיחה מתמדת: כ-{prompt_length} לפרומפט ו-{session_depth}. העבודה עם Claude כמו עם עמית מהשולחן ליד.",
+        "evidence": [
+          "ממוצע של {session_depth}",
+          "הפרומפטים הגיעו בממוצע ל-{prompt_length}"
+        ]
+      }
+    },
+    {
+      "key": "backseat_driver",
+      "name": "The Backseat Driver",
+      "colors": [
+        "#EF233C",
+        "#EDF2F4"
+      ],
+      "tagline": "Eyes on the road, hand on the Esc key.",
+      "desc": "You stopped Claude mid-flight in {interrupt_rate} of your prompts and pushed back {pushback_rate} of the time. You steer hard, and the results show it.",
+      "signals": [
+        {
+          "metric": "interrupt_rate",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "pushback_rate",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "shouting",
+          "dir": "high",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "interrupt_rate",
+          "text": "You interrupted Claude about {interrupt_rate} as often as you prompted"
+        },
+        {
+          "metric": "pushback_rate",
+          "text": "{pushback_rate} of your prompts pushed back on what Claude did"
+        }
+      ],
+      "he": {
+        "name": "הנהג מהמושב האחורי",
+        "tagline": "עיניים על הכביש, אצבע על Esc.",
+        "desc": "Claude נעצר באמצע ב-{interrupt_rate} מהפרומפטים, ובעוד {pushback_rate} מהפעמים הייתה התנגדות. מכוונים חזק, והתוצאות מוכיחות.",
+        "evidence": [
+          "Claude נקטע בערך {interrupt_rate} מהפעמים שנשלח פרומפט",
+          "{pushback_rate} מהפרומפטים התנגדו למה ש-Claude עשה"
+        ]
+      }
+    },
+    {
+      "key": "perfectionist",
+      "name": "The Perfectionist",
+      "colors": [
+        "#06D6A0",
+        "#073B4C"
+      ],
+      "tagline": "Almost right is still wrong.",
+      "desc": "You pushed back in {pushback_rate} of your prompts, spent {uc_testing} of your work on testing and review, and stayed in long sessions until it was exactly right.",
+      "signals": [
+        {
+          "metric": "pushback_rate",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "uc_testing",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "session_length",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "prompt_specificity",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "uc_testing",
+          "text": "{uc_testing} of your work was testing and review"
+        },
+        {
+          "metric": "pushback_rate",
+          "text": "You pushed back in {pushback_rate} of your prompts"
+        }
+      ],
+      "he": {
+        "name": "הפרפקציוניסט",
+        "tagline": "כמעט נכון זה עדיין לא נכון.",
+        "desc": "התנגדות הופיעה ב-{pushback_rate} מהפרומפטים, {uc_testing} מהעבודה הלכו על בדיקות וביקורת, ונשארים בסשנים ארוכים עד שזה בדיוק כמו שצריך.",
+        "evidence": [
+          "{uc_testing} מהעבודה היו בדיקות וביקורת",
+          "התנגדות הופיעה ב-{pushback_rate} מהפרומפטים"
+        ]
+      }
+    },
+    {
+      "key": "minimalist",
+      "name": "The Minimalist",
+      "colors": [
+        "#EDEDE9",
+        "#222222"
+      ],
+      "tagline": "Few words. Whole systems.",
+      "desc": "Your prompts averaged {prompt_length}, and Claude answered with {reply_ratio} more words than you typed. You say just enough.",
+      "signals": [
+        {
+          "metric": "prompt_length",
+          "dir": "low",
+          "weight": 2
+        },
+        {
+          "metric": "reply_ratio",
+          "dir": "high",
+          "weight": 2
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "prompt_length",
+          "text": "Your prompts averaged only {prompt_length}"
+        },
+        {
+          "metric": "reply_ratio",
+          "text": "Claude wrote {reply_ratio} more words than you did"
+        }
+      ],
+      "he": {
+        "name": "המינימליסט",
+        "tagline": "מעט מילים. מערכות שלמות.",
+        "desc": "הפרומפטים הגיעו בממוצע ל-{prompt_length}, ו-Claude כתב {reply_ratio} יותר מילים ממה שהוקלד. בדיוק מספיק נאמר.",
+        "evidence": [
+          "הפרומפטים הגיעו בממוצע ל-{prompt_length} בלבד",
+          "Claude כתב {reply_ratio} יותר מילים ממה שהוקלד"
+        ]
+      }
+    },
+    {
+      "key": "spec_writer",
+      "name": "The Spec Writer",
+      "colors": [
+        "#FFBE0B",
+        "#3A0CA3"
+      ],
+      "tagline": "You write the brief before the first line of code.",
+      "desc": "Your prompts averaged {prompt_length}, closer to a design doc than a chat message. Claude never has to guess what you meant.",
+      "signals": [
+        {
+          "metric": "prompt_length",
+          "dir": "high",
+          "weight": 2.5
+        },
+        {
+          "metric": "prompt_specificity",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "question_share",
+          "dir": "low",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "prompt_length",
+          "text": "Your prompts averaged {prompt_length}"
+        }
+      ],
+      "he": {
+        "name": "כותב האפיונים",
+        "tagline": "קודם בריף, ואז שורת הקוד הראשונה.",
+        "desc": "הפרומפטים הגיעו בממוצע ל-{prompt_length}, יותר קרוב למסמך עיצוב מאשר להודעת צ׳אט. Claude אף פעם לא צריך לנחש.",
+        "evidence": [
+          "הפרומפטים הגיעו בממוצע ל-{prompt_length}"
+        ]
+      }
+    },
+    {
+      "key": "tinkerer",
+      "name": "The Tinkerer",
+      "colors": [
+        "#F77F00",
+        "#FCBF49"
+      ],
+      "tagline": "Why use it as intended?",
+      "desc": "{session_hops} spread over {project_spread}, always trying the next little thing. Your best work starts as an experiment.",
+      "signals": [
+        {
+          "metric": "session_hops",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "project_spread",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "build_ratio",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "consistency",
+          "dir": "low",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "session_hops",
+          "text": "You opened {session_hops}"
+        },
+        {
+          "metric": "project_spread",
+          "text": "You worked across {project_spread}"
+        }
+      ],
+      "he": {
+        "name": "הממציא",
+        "tagline": "למה להשתמש כמו שהתכוונו?",
+        "desc": "{session_hops} שנפרסו על פני {project_spread}, תמיד בדרך לדבר הקטן הבא. העבודה הכי טובה מתחילה כניסוי.",
+        "evidence": [
+          "נפתחו {session_hops}",
+          "עבודה על פני {project_spread}"
+        ]
+      }
+    },
+    {
+      "key": "night_shift_founder",
+      "name": "The Night-Shift Founder",
+      "colors": [
+        "#14213D",
+        "#FCA311"
+      ],
+      "tagline": "The day job is the side project. The side project is the dream.",
+      "desc": "Nights ({night_share}) and weekends ({weekend_share}), one project taking {project_focus} of your prompts, and a commit pace of {commit_rate}. Someone is building something.",
+      "signals": [
+        {
+          "metric": "night_share",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "weekend_share",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "project_focus",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "commit_rate",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "night_share",
+          "text": "{night_share} of your prompts came at night"
+        },
+        {
+          "metric": "weekend_share",
+          "text": "{weekend_share} landed on weekends"
+        },
+        {
+          "metric": "project_focus",
+          "text": "One project took {project_focus} of your prompts"
+        }
+      ],
+      "he": {
+        "name": "מייסד משמרת הלילה",
+        "tagline": "עבודת היום היא הפרויקט הצדדי. הפרויקט הצדדי הוא החלום.",
+        "desc": "לילות ({night_share}) ושישי-שבת ({fri_sat_share}), פרויקט אחד עם {project_focus} מהפרומפטים וקצב של {commit_rate}. מישהו בונה משהו.",
+        "evidence": [
+          "{night_share} מהפרומפטים הגיעו בלילה",
+          "{fri_sat_share} נפלו על שישי-שבת",
+          "פרויקט אחד לקח {project_focus} מהפרומפטים"
+        ]
+      }
+    },
+    {
+      "key": "sprinter",
+      "name": "The Sprinter",
+      "colors": [
+        "#FF4D6D",
+        "#C9184A"
+      ],
+      "tagline": "Silence, silence, then everything at once.",
+      "desc": "Your busiest tenth of days produced {burstiness} of all your prompts. You disappear, you reload, and then you ship.",
+      "signals": [
+        {
+          "metric": "burstiness",
+          "dir": "high",
+          "weight": 2.5
+        },
+        {
+          "metric": "consistency",
+          "dir": "low",
+          "weight": 1.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "burstiness",
+          "text": "Your busiest tenth of days made up {burstiness} of your prompts"
+        },
+        {
+          "metric": "consistency",
+          "text": "You showed up on {consistency} of the days in your window"
+        }
+      ],
+      "he": {
+        "name": "הספרינטר",
+        "tagline": "שקט, שקט, ואז הכול בבת אחת.",
+        "desc": "עשירית הימים העמוסות ביותר הפיקה {burstiness} מכל הפרומפטים. נעלמים, נטענים, ומשחררים.",
+        "evidence": [
+          "עשירית הימים העמוסות ביותר היוותה {burstiness} מהפרומפטים",
+          "נוכחות ב-{consistency} מהימים בחלון"
+        ]
+      }
+    },
+    {
+      "key": "refactorer",
+      "name": "The Refactorer",
+      "colors": [
+        "#80ED99",
+        "#22577A"
+      ],
+      "tagline": "It works. Now make it beautiful.",
+      "desc": "{uc_refactor} of your work was cleaning up and restructuring. Leaving code better than you found it is your thing.",
+      "signals": [
+        {
+          "metric": "uc_refactor",
+          "dir": "high",
+          "weight": 3
+        },
+        {
+          "metric": "build_ratio",
+          "dir": "low",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "uc_refactor",
+          "text": "{uc_refactor} of your prompts were about cleanup and restructuring"
+        }
+      ],
+      "he": {
+        "name": "המשפץ",
+        "tagline": "זה עובד. עכשיו שיהיה יפה.",
+        "desc": "{uc_refactor} מהעבודה היו ניקיון ושיפוץ מבנה. להשאיר קוד טוב יותר ממה שמצאו, זה הסגנון.",
+        "evidence": [
+          "{uc_refactor} מהפרומפטים עסקו בניקיון ובשיפוץ מבנה"
+        ]
+      }
+    },
+    {
+      "key": "orchestrator",
+      "name": "The Orchestrator",
+      "colors": [
+        "#9D4EDD",
+        "#00F5D4"
+      ],
+      "tagline": "You do not play an instrument. You conduct.",
+      "desc": "Subagents ({delegation}), connectors ({mcp_reliance} of tool calls), skills, and parallel sessions ({parallelism}) all running at once. You wire the whole band together.",
+      "signals": [
+        {
+          "metric": "delegation",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "mcp_reliance",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "parallelism",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "skill_use",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "delegation",
+          "text": "You averaged {delegation}"
+        },
+        {
+          "metric": "mcp_reliance",
+          "text": "{mcp_reliance} of your tool calls went through connectors"
+        },
+        {
+          "metric": "parallelism",
+          "text": "Claude worked {parallelism} your own time"
+        }
+      ],
+      "he": {
+        "name": "המנצח",
+        "tagline": "לא מנגנים על כלי. מנצחים.",
+        "desc": "סאב-אייג׳נטים ({delegation}), קונקטורים ({mcp_reliance} מהקריאות לכלים), סקילים וסשנים מקבילים ({parallelism}), הכול רץ בו זמנית. כל הלהקה מחוברת.",
+        "evidence": [
+          "ממוצע של {delegation}",
+          "{mcp_reliance} מהקריאות לכלים עברו דרך קונקטורים",
+          "Claude עבד {parallelism} מהזמן האישי"
+        ]
+      }
+    },
+    {
+      "key": "collector",
+      "name": "The Collector",
+      "colors": [
+        "#F72585",
+        "#4CC9F0"
+      ],
+      "tagline": "One more plugin. This one is the last one. Probably.",
+      "desc": "You installed a whole toolbox: {tool_inventory}, and you used connectors from {mcp_breadth}. Some of it is worn smooth. Some of it has never been opened.",
+      "signals": [
+        {
+          "metric": "tool_inventory",
+          "dir": "high",
+          "weight": 3
+        },
+        {
+          "metric": "mcp_breadth",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "skill_use",
+          "dir": "high",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "tool_inventory",
+          "text": "You installed {tool_inventory}"
+        }
+      ],
+      "he": {
+        "name": "האספן",
+        "tagline": "עוד פלאגין אחד. זה האחרון. כנראה.",
+        "desc": "הותקן ארגז כלים שלם: {tool_inventory}, ושימוש בקונקטורים מ-{mcp_breadth}. חלק מהכלים משופשפים מרוב שימוש, וחלק מעולם לא נפתחו.",
+        "evidence": [
+          "הותקנו {tool_inventory}"
+        ]
+      }
+    },
+    {
+      "key": "comeback_kid",
+      "name": "The Comeback Kid",
+      "colors": [
+        "#FFD60A",
+        "#003566"
+      ],
+      "tagline": "Gone for a while. Back with a plan.",
+      "desc": "You went quiet for {longest_gap_days} at one point, then came back and kept a streak. Breaks do not break you.",
+      "signals": [
+        {
+          "metric": "longest_gap_days",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "streak_share",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "burstiness",
+          "dir": "high",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "longest_gap_days",
+          "text": "Your longest break was {longest_gap_days}"
+        },
+        {
+          "metric": "streak_share",
+          "text": "Your best streak covered {streak_share} of your active days"
+        }
+      ],
+      "he": {
+        "name": "הקאמבק",
+        "tagline": "נעלמים לזמן מה. חוזרים עם תוכנית.",
+        "desc": "בשלב מסוים השתרר שקט של {longest_gap_days}, ואז הייתה חזרה והצטבר רצף. הפסקות לא שוברות.",
+        "evidence": [
+          "ההפסקה הארוכה ביותר: {longest_gap_days}",
+          "הרצף הטוב ביותר כיסה {streak_share} מהימים הפעילים"
+        ]
+      }
+    },
+    {
+      "key": "weekend_warrior",
+      "name": "The Weekend Warrior",
+      "colors": [
+        "#FF9F1C",
+        "#2EC4B6"
+      ],
+      "tagline": "Monday to Friday is for someone else.",
+      "desc": "{weekend_share} of your prompts landed on a weekend and only {office_share} during office hours. Your best hours are the ones you take back.",
+      "signals": [
+        {
+          "metric": "weekend_share",
+          "dir": "high",
+          "weight": 2.5
+        },
+        {
+          "metric": "office_share",
+          "dir": "low",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "weekend_share",
+          "text": "{weekend_share} of your prompts came on a Saturday or Sunday"
+        }
+      ],
+      "he": {
+        "name": "לוחם סוף השבוע",
+        "tagline": "מיום ראשון עד חמישי זה בשביל מישהו אחר.",
+        "desc": "{fri_sat_share} מהפרומפטים נפלו על שישי-שבת, ורק {office_share} בשעות משרד. השעות הכי טובות הן אלה שלוקחים בחזרה.",
+        "evidence": [
+          "{fri_sat_share} מהפרומפטים הגיעו בשישי או בשבת"
+        ]
+      }
+    },
+    {
+      "key": "polyglot",
+      "name": "The Polyglot",
+      "colors": [
+        "#4361EE",
+        "#F72585"
+      ],
+      "tagline": "Whatever language the problem speaks.",
+      "desc": "Your top language only covers {lang_focus} of your code work. You move between stacks like they are rooms in one house.",
+      "signals": [
+        {
+          "metric": "polyglot",
+          "dir": "high",
+          "weight": 2.5
+        },
+        {
+          "metric": "lang_focus",
+          "dir": "low",
+          "weight": 1.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "lang_focus",
+          "text": "Your top language covered only {lang_focus} of your code work"
+        },
+        {
+          "metric": "polyglot",
+          "text": "Your work spread evenly across many languages"
+        }
+      ],
+      "he": {
+        "name": "הרב-לשוני",
+        "tagline": "בכל שפה שהבעיה מדברת.",
+        "desc": "השפה המובילה מכסה רק {lang_focus} מעבודת הקוד. מעבר בין סטאקים כמו בין חדרים באותו בית.",
+        "evidence": [
+          "השפה המובילה כיסתה רק {lang_focus} מעבודת הקוד",
+          "העבודה התפזרה באופן שווה על פני שפות רבות"
+        ]
+      }
+    },
+    {
+      "key": "cartographer",
+      "name": "The Cartographer",
+      "colors": [
+        "#B7E4C7",
+        "#1B4332"
+      ],
+      "tagline": "Map the territory before you walk it.",
+      "desc": "Only {build_ratio} of your tool use was writing. The rest was reading, searching, and asking questions ({question_share} of your prompts). You look before you leap.",
+      "signals": [
+        {
+          "metric": "build_ratio",
+          "dir": "low",
+          "weight": 2
+        },
+        {
+          "metric": "web_research",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "question_share",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "uc_research",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "build_ratio",
+          "text": "Only {build_ratio} of your tool use was writing"
+        },
+        {
+          "metric": "question_share",
+          "text": "{question_share} of your prompts were questions"
+        }
+      ],
+      "he": {
+        "name": "הקרטוגרף",
+        "tagline": "קודם ממפים את השטח, ואז הולכים.",
+        "desc": "רק {build_ratio} מהשימוש בכלים היה כתיבה. השאר: קריאה, חיפוש ושאלות ({question_share} מהפרומפטים). מסתכלים לפני שקופצים.",
+        "evidence": [
+          "רק {build_ratio} מהשימוש בכלים היה כתיבה",
+          "{question_share} מהפרומפטים היו שאלות"
+        ]
+      }
+    },
+    {
+      "key": "closer",
+      "name": "The Closer",
+      "colors": [
+        "#D00000",
+        "#FFBA08"
+      ],
+      "tagline": "You do not leave things half-done.",
+      "desc": "You pushed {push_ratio} of the work you committed and kept one project at the centre of your year ({project_focus} of prompts). Things you start get finished.",
+      "signals": [
+        {
+          "metric": "push_ratio",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "project_focus",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "commit_rate",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "streak_share",
+          "dir": "high",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "push_ratio",
+          "text": "You pushed {push_ratio} of what you committed"
+        },
+        {
+          "metric": "project_focus",
+          "text": "One project took {project_focus} of your prompts"
+        }
+      ],
+      "he": {
+        "name": "הסוגר",
+        "tagline": "לא משאירים דברים באמצע.",
+        "desc": "נדחפו {push_ratio} מהעבודה שקיבלה קומיט, ופרויקט אחד עמד במרכז השנה ({project_focus} מהפרומפטים). מה שמתחילים, מסיימים.",
+        "evidence": [
+          "נדחפו {push_ratio} מהקומיטים",
+          "פרויקט אחד לקח {project_focus} מהפרומפטים"
+        ]
+      }
+    },
+    {
+      "key": "creature_of_habit",
+      "name": "The Creature of Habit",
+      "colors": [
+        "#90BE6D",
+        "#277DA1"
+      ],
+      "tagline": "Same time, same place, same results.",
+      "desc": "You showed up on {consistency} of the days in your window, and {hour_focus} of your prompts fall inside the same four hours. You could set a clock by it.",
+      "signals": [
+        {
+          "metric": "consistency",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "hour_focus",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "office_share",
+          "dir": "high",
+          "weight": 0.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "consistency",
+          "text": "You showed up on {consistency} of the days in your window"
+        },
+        {
+          "metric": "hour_focus",
+          "text": "{hour_focus} of your prompts fall inside the same four hours"
+        }
+      ],
+      "he": {
+        "name": "יצור של הרגלים",
+        "tagline": "אותה שעה, אותו מקום, אותן תוצאות.",
+        "desc": "נוכחות ב-{consistency} מהימים בחלון, ו-{hour_focus} מהפרומפטים נופלים באותן ארבע שעות. אפשר לכוון שעון לפי זה.",
+        "evidence": [
+          "נוכחות ב-{consistency} מהימים בחלון",
+          "{hour_focus} מהפרומפטים נופלים באותן ארבע שעות"
+        ]
+      }
+    },
+    {
+      "key": "specialist",
+      "name": "The Specialist",
+      "colors": [
+        "#264653",
+        "#E9C46A"
+      ],
+      "tagline": "Deep, not wide.",
+      "desc": "One language ({lang_focus} of your code work), one main project ({project_focus} of your prompts), one kind of task. You go deeper than most people go wide.",
+      "signals": [
+        {
+          "metric": "lang_focus",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "project_focus",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "usecase_focus",
+          "dir": "high",
+          "weight": 1.5
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "lang_focus",
+          "text": "{lang_focus} of your code work was in one language"
+        },
+        {
+          "metric": "project_focus",
+          "text": "{project_focus} of your prompts were in one project"
+        }
+      ],
+      "he": {
+        "name": "המומחה",
+        "tagline": "לעומק, לא לרוחב.",
+        "desc": "שפה אחת ({lang_focus} מעבודת הקוד), פרויקט מרכזי אחד ({project_focus} מהפרומפטים), סוג משימה אחד. עמוק יותר ממה שרוב האנשים רחבים.",
+        "evidence": [
+          "{lang_focus} מעבודת הקוד נעשו בשפה אחת",
+          "{project_focus} מהפרומפטים היו בפרויקט אחד"
+        ]
+      }
+    },
+    {
+      "key": "frontier_chaser",
+      "name": "The Frontier Chaser",
+      "colors": [
+        "#7209B7",
+        "#4CC9F0"
+      ],
+      "tagline": "If there is a bigger model, you are already on it.",
+      "desc": "{frontier_share} of Claude's work for you ran on top-tier models, across {model_variety}. You pay for the best and use it.",
+      "signals": [
+        {
+          "metric": "frontier_share",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "model_variety",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "intensity",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "frontier_share",
+          "text": "{frontier_share} of your messages ran on top-tier models"
+        },
+        {
+          "metric": "model_variety",
+          "text": "You tried {model_variety}"
+        }
+      ],
+      "he": {
+        "name": "רודף הקצה",
+        "tagline": "אם יש מודל גדול יותר, כבר עליו.",
+        "desc": "{frontier_share} מהעבודה של Claude רצו על מודלים מהשורה הראשונה, מתוך {model_variety}. משלמים על הטוב ביותר ומשתמשים בו.",
+        "evidence": [
+          "{frontier_share} מההודעות רצו על מודלים מהשורה הראשונה",
+          "נוסו {model_variety}"
+        ]
+      }
+    },
+    {
+      "key": "streaker",
+      "name": "The Streaker",
+      "colors": [
+        "#FF5400",
+        "#FFBD00"
+      ],
+      "tagline": "Do not break the chain.",
+      "desc": "Your longest streak covered {streak_share} of all your active days: {streak} in a row. Momentum is your whole method.",
+      "signals": [
+        {
+          "metric": "streak_share",
+          "dir": "high",
+          "weight": 2.5
+        },
+        {
+          "metric": "consistency",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "streak_share",
+          "text": "Your longest streak covered {streak_share} of your active days"
+        }
+      ],
+      "he": {
+        "name": "הרצף",
+        "tagline": "לא שוברים את השרשרת.",
+        "desc": "הרצף הארוך ביותר כיסה {streak_share} מכל הימים הפעילים: {streak} ברציפות. מומנטום זו כל השיטה.",
+        "evidence": [
+          "הרצף הארוך ביותר כיסה {streak_share} מהימים הפעילים"
+        ]
+      }
+    },
+    {
+      "key": "skeptic",
+      "name": "The Skeptic",
+      "colors": [
+        "#6A4C93",
+        "#FFCA3A"
+      ],
+      "tagline": "Trust, but verify. Then verify again.",
+      "desc": "{pushback_rate} of your prompts pushed back, {question_share} were questions, and you searched the web yourself. Claude has to earn every answer.",
+      "signals": [
+        {
+          "metric": "pushback_rate",
+          "dir": "high",
+          "weight": 2
+        },
+        {
+          "metric": "question_share",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "web_research",
+          "dir": "high",
+          "weight": 1
+        },
+        {
+          "metric": "uc_testing",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "pushback_rate",
+          "text": "{pushback_rate} of your prompts pushed back"
+        },
+        {
+          "metric": "question_share",
+          "text": "{question_share} of your prompts were questions"
+        }
+      ],
+      "he": {
+        "name": "הספקן",
+        "tagline": "סומכים, אבל בודקים. ואז בודקים שוב.",
+        "desc": "{pushback_rate} מהפרומפטים התנגדו, {question_share} היו שאלות, וגם חיפוש ברשת נעשה לבד. Claude צריך להרוויח כל תשובה.",
+        "evidence": [
+          "{pushback_rate} מהפרומפטים התנגדו",
+          "{question_share} מהפרומפטים היו שאלות"
+        ]
+      }
+    },
+    {
+      "key": "power_user",
+      "name": "The Power User",
+      "colors": [
+        "#FF006E",
+        "#8338EC"
+      ],
+      "tagline": "You do not use Claude. You run on it.",
+      "desc": "Claude did about {intensity} of work for you at API prices, with sessions running side by side ({parallelism}) and {file_reach} touched.",
+      "signals": [
+        {
+          "metric": "intensity",
+          "dir": "high",
+          "weight": 2.5
+        },
+        {
+          "metric": "parallelism",
+          "dir": "high",
+          "weight": 1.5
+        },
+        {
+          "metric": "file_reach",
+          "dir": "high",
+          "weight": 1
+        }
+      ],
+      "evidence": [
+        {
+          "metric": "intensity",
+          "text": "On the days you showed up, Claude did about {intensity} of work"
+        },
+        {
+          "metric": "file_reach",
+          "text": "Claude touched {file_reach}"
+        }
+      ],
+      "he": {
+        "name": "משתמש העל",
+        "tagline": "לא משתמשים ב-Claude. רצים עליו.",
+        "desc": "Claude עשה עבודה בשווי {intensity} במחירי API, עם סשנים במקביל ({parallelism}), ו-Claude נגע ב-{file_reach}.",
+        "evidence": [
+          "בימים של פעילות, Claude עשה עבודה בשווי {intensity}",
+          "Claude נגע ב-{file_reach}"
+        ]
+      }
+    }
+  ]
+}

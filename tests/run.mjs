@@ -79,7 +79,7 @@ function commonChecks(r) {
   const d = r.data, T = d.totals || {};
   const { block, rest } = splitHtml(r.html);
   assert.ok(block, `${label} data block present in html`);
-  assert.deepEqual((({ symbols, ...o }) => o)(JSON.parse(block)), d, `${label} data embedded in the page equals the JSON file`);
+  assert.deepEqual((({ symbols, wall, ...o }) => o)(JSON.parse(block)), d, `${label} data embedded in the page (minus page-only symbols and wall) equals the JSON file`);
   assert.ok(!/\/\*__[A-Z_]+__\*\//.test(r.html), `${label} no leftover /*__MARKER__*/ in html`);
   assert.ok(!/__AIS_LOGO|__[A-Z]+_LOGO__/.test(r.html), `${label} no leftover logo placeholders`);
   assert.ok(/<meta charset="utf-8"/i.test(r.html), `${label} html declares utf-8`);

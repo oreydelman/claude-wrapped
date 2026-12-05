@@ -18,6 +18,13 @@
     if (cover) ordered.push({ s: cover, it: { id: 'cover' } });
     for (const x of picked) if (x.s !== cover && x.s !== summary) ordered.push(x);
     if (summary) ordered.push({ s: summary, it: { id: 'summary' } });
+    // The personality lottery always plays right before the reveal, wherever the story put it (or if it left it out).
+    const pi = ordered.findIndex(x => x.s.id === 'persona'), tease = byId.get('persona-tease');
+    if (pi >= 0 && tease) {
+      const ti = ordered.findIndex(x => x.s === tease);
+      const entry = ti >= 0 ? ordered.splice(ti, 1)[0] : { s: tease, it: { id: 'persona-tease' } };
+      ordered.splice(ordered.findIndex(x => x.s.id === 'persona'), 0, entry);
+    }
     if (ordered.length < 3) return;
 
     if (!document.getElementById('story-style')) {
