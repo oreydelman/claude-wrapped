@@ -130,7 +130,7 @@ async function draw(over) {
     x.font = F(800, fl.s); fl.lines.forEach((l, i) => ft(l, 120, py + 62 + 18 + fl.s * (i + .86) + i * 4));
     const lg = (p.legend || []).map(l => `${l.letter} ${l.word}`).join('  ·  ');
     if (lg) { let fs = 30; x.font = M(700, fs); while (fs > 16 && x.measureText(lg).width > textW) { fs -= 1; x.font = M(700, fs); } ft(lg, 120, py + ph - 38); }
-    if (spec.caption) { x.fillStyle = th.fg; x.font = F(700, 40); wrapText(spec.caption, 920, 2).forEach((l, i) => ft(l, 80, 764 + i * 50)); }
+    if (spec.caption) { x.fillStyle = th.fg; let cs = 40, cl; for (; cs >= 30; cs -= 2) { x.font = F(700, cs); cl = wrapText(spec.caption, 920, 9); if (cl.length <= (cs >= 38 ? 2 : 3)) break; } cl.slice(0, 3).forEach((l, i) => ft(l, 80, 764 + i * (cs + 10))); }
   }
 
   // ---------- block drawing helpers ----------
@@ -203,12 +203,19 @@ async function draw(over) {
     const dots = 7 + Math.floor(rnd() * 6); x.fillStyle = th.ac; for (let i = 0; i < dots; i++) { const a = rnd() * Math.PI * 2, rr = R + 24, s = 8 + rnd() * 12; x.beginPath(); x.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, s, 0, Math.PI * 2); x.fill(); }
     drawSymbol(cx, cy, 440, th.pfg);
     setAlign('center'); x.fillStyle = th.fg; x.font = M(700, 24); x.globalAlpha = .8; x.fillText(STR_CARD.persona, cx, 1064); x.globalAlpha = 1;
-    const fl = fitLines(p.name || 'The Builder', 940, 128, 60, 2), nameBase = 1064 + 22 + fl.s * .86;
-    x.font = F(800, fl.s); fl.lines.forEach((l, i) => x.fillText(l, cx, nameBase + i * fl.s * 1.02));
-    const nameEnd = nameBase + (fl.lines.length - 1) * fl.s * 1.02 + 40;
     const cols = Math.min(bs.length, bs.length === 4 ? 2 : 3), rowsN = Math.ceil(bs.length / cols), chipH = rowsN === 1 ? 160 : 118, gap = 18;
     const chipsTop = 1738 - rowsN * chipH - (rowsN - 1) * gap;
-    if (spec.caption) { x.font = F(700, 36); const room = Math.floor((chipsTop - 26 - nameEnd - 22) / 46); const ls = wrapText(spec.caption, 900, Math.max(1, Math.min(2, room))); ls.forEach((l, i) => x.fillText(l, cx, nameEnd + 32 + i * 46)); }
+    // The caption is never cut: shrink the caption text first, then the name, until every word fits above the chips.
+    let fl, nameBase, nameEnd, cs = 34, cl = [];
+    for (let nmax = 128; ; nmax -= 8) {
+      fl = fitLines(p.name || 'The Builder', 940, nmax, 60, 2); nameBase = 1064 + 22 + fl.s * .86;
+      nameEnd = nameBase + (fl.lines.length - 1) * fl.s * 1.02 + 40;
+      const room = chipsTop - 22 - (nameEnd - 8); let ok = !spec.caption;
+      for (cs = 34; spec.caption && cs >= 26; cs -= 2) { x.font = F(700, cs); cl = wrapText(spec.caption, 900, 9); if (cl.length * cs * 1.28 <= room) { ok = true; break; } }
+      if (ok || nmax <= 64) { if (!ok) { cs = 26; x.font = F(700, cs); cl = wrapText(spec.caption, 900, 4); } break; }
+    }
+    x.fillStyle = th.fg; x.font = F(800, fl.s); fl.lines.forEach((l, i) => x.fillText(l, cx, nameBase + i * fl.s * 1.02));
+    if (spec.caption) { x.font = F(700, cs); cl.forEach((l, i) => x.fillText(l, cx, nameEnd + 18 + cs * .9 + i * cs * 1.28)); }
     setAlign(startAlign);
     const w = (920 - gap * (cols - 1)) / cols;
     bs.forEach((b, i) => { const X = 80 + (i % cols) * (w + gap), Y = chipsTop + Math.floor(i / cols) * (chipH + gap);
